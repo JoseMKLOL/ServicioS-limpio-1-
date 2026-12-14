@@ -1,0 +1,22 @@
+SERVICIO SOCIAL - ADMINISTRADOR Y SUPERVISOR
+============================================
+Proyecto Maven para NetBeans (Java 25, PostgreSQL en Supabase, driver org.postgresql:postgresql, Swing).
+Aplicación del personal. Los alumnos registran su asistencia con el otro proyecto: ServicioAlumno.
+
+1) BASE DE DATOS (Supabase) - carpeta scriptssql/
+   a) En Supabase: Connect > Session pooler > tipo URI. De esa cadena toma:
+        postgresql://USUARIO:CONTRASENA@HOST:5432/postgres
+      y ponlos en Conexion.java (HOST, USUARIO, CONTRASENA).
+      La contraseña es la de la base de datos, no la publishable key.
+   b) Crear las tablas: Supabase > SQL Editor > New query > pegar supabase_schema.sql > Run.
+      (BORRA y recrea las tablas.)  Opcional: supabase_datos_prueba.sql (3 alumnos de ejemplo).
+   c) supabase_usuarios.sql: ejemplos para agregar usuarios, cambiar contraseñas o desactivar.
+   Usuarios iniciales: admin / SERVICIOITDALE  y  superv / SUPERYAD.
+
+2) DEPENDENCIA
+   pom.xml usa org.postgresql:postgresql. En NetBeans: Clean and Build para generar el .jar
+   (trae el driver dentro).
+
+3) NOTAS
+   - Las tablas tienen RLS activado, así la publishable key no puede leerlas por la API REST.
+   - Los scripts y consultas originales de MySQL ya no se usan.

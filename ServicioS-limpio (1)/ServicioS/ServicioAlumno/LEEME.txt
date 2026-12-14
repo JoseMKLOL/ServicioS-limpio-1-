@@ -1,0 +1,32 @@
+SERVICIO SOCIAL - REGISTRO DE ASISTENCIA (ALUMNOS)
+==================================================
+Proyecto Maven para NetBeans (Java 25, PostgreSQL en Supabase, driver org.postgresql:postgresql, Swing).
+Es la pantalla que se deja abierta para que los alumnos registren su entrada y salida.
+El administrador y el supervisor usan el otro proyecto: ServicioPersonal.
+
+1) ANTES DE USARLO
+   La base de datos se crea desde ServicioPersonal (scriptssql/supabase_schema.sql).
+   Los datos de conexión están en Conexion.java (HOST, BASE, USUARIO, CONTRASENA)
+   y deben ser los mismos que en ServicioPersonal.
+
+2) USO
+   - El alumno escribe su número de control y presiona ENTRADA o SALIDA.
+   - Enter solo consulta su avance (no registra nada).
+   - A los 15 segundos la pantalla se limpia para el siguiente alumno.
+   - Una sesión abierta se cierra sola a las 5 horas (cierre AUTOMATICO).
+   - Botón "Cerrar" (arriba a la derecha): cierra la aplicación, pide confirmación.
+
+3) EJECUTAR / GENERAR EL .JAR
+   - NetBeans: F6, o clic derecho > Clean and Build (mvn clean package).
+   - Resultado: target/ServicioAlumno-1.0-SNAPSHOT.jar (ya trae el driver de PostgreSQL).
+   - Ejecutar: doble clic, o  java -jar ServicioAlumno-1.0-SNAPSHOT.jar
+
+4) ARCHIVOS
+   Servicio        clase principal (abre Vista_alumno)
+   Vista_alumno    pantalla de registro (.java + .form, editable en Design)
+   Conexion        solo: registrar entrada, registrar salida y consultar el avance
+   Estilo / Util / ResumenHoras / RegistroSalida   apariencia, apoyo y modelo
+
+
+NOTA: la base ahora es Supabase (PostgreSQL). Pon HOST, USUARIO y CONTRASENA del Session pooler en Conexion.java.
+Las tablas se crean con ServicioPersonal/scriptssql/supabase_schema.sql.
